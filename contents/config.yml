@@ -1,9 +1,6 @@
 title: Mert Korkmaz | Academic Homepage
 page-top-title: Mert Korkmaz
 top-section-bg-text: Embedded AI & Intelligent Sensing
-backgrounds:
-  - static/assets/background/signal.svg
-background-overlay: 0.30
 copyright-text: '&copy; 2026 Mert Korkmaz'
 github-link:
   text: GitHub

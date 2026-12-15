@@ -46,9 +46,15 @@ function renderNavigation(navItems) {
         const link = document.createElement('a');
 
         listItem.className = 'nav-item';
-        link.className = 'nav-link me-lg-3';
+        link.className = 'nav-link';
         link.href = item.href;
-        link.textContent = decodeText(item.text);
+        const file = link.hash.slice(1);
+        const filename = (file === 'home' || file === 'page-top' ? 'about' : file) + '.md';
+        const icon = document.createElement('i');
+        icon.className = 'bi bi-file-earmark-code';
+        icon.setAttribute('aria-hidden', 'true');
+        link.append(icon, document.createTextNode(filename));
+        link.setAttribute('aria-label', decodeText(item.text));
 
         listItem.appendChild(link);
         navbarItems.appendChild(listItem);
@@ -98,28 +104,35 @@ function getNavigationItems(yml) {
 }
 
 function activateScrollSpy() {
-    const mainNav = document.body.querySelector('#mainNav');
-    if (mainNav) {
-        new bootstrap.ScrollSpy(document.body, {
-            target: '#mainNav',
-            offset: 74,
-        });
+    const links = [...document.querySelectorAll('#navbar-items a')];
+    const sections = [...document.querySelectorAll('#sections section')];
+    function select() {
+        let current = sections[0];
+        for (const section of sections) {
+            if (section.getBoundingClientRect().top <= 120) current = section;
+        }
+        if (window.scrollY > 0 && window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4) current = sections.at(-1);
+        if (!current) return;
+        for (const link of links) {
+            const active = link.hash === '#' + current.id || (current.id === 'home' && link.hash === '#page-top');
+            link.classList.toggle('active', active);
+            if (active) link.setAttribute('aria-current', 'location');
+            else link.removeAttribute('aria-current');
+        }
+        document.getElementById('active-file').textContent = (current.id === 'home' ? 'about' : current.id) + '.md';
     }
+    window.addEventListener('scroll', select, {passive:true});
+    window.addEventListener('resize', select);
+    select();
 }
-
 function bindResponsiveNavbar() {
-    const navbarToggler = document.body.querySelector('.navbar-toggler');
-    const responsiveNavItems = [].slice.call(
-        document.querySelectorAll('#navbarResponsive .nav-link')
-    );
-
-    responsiveNavItems.map(function (responsiveNavItem) {
-        responsiveNavItem.addEventListener('click', () => {
-            if (navbarToggler && window.getComputedStyle(navbarToggler).display !== 'none') {
-                navbarToggler.click();
-            }
-        });
-    });
+    const toggle = document.getElementById('explorer-toggle');
+    const nav = document.getElementById('mainNav');
+    function setOpen(open) { nav.classList.toggle('is-open', open); toggle.setAttribute('aria-expanded', String(open)); }
+    toggle.addEventListener('click', () => setOpen(!nav.classList.contains('is-open')));
+    nav.addEventListener('click', event => { if(event.target.closest('a')) setOpen(false); });
+    document.addEventListener('keydown', event => { if(event.key === 'Escape' && nav.classList.contains('is-open')) { setOpen(false); toggle.focus(); } });
+    document.addEventListener('click', event => { if(!nav.contains(event.target) && !toggle.contains(event.target)) setOpen(false); });
 }
 
 function renderSections(sections) {
@@ -142,7 +155,7 @@ function renderSections(sections) {
             index % 2 === 0 ? 'bg-gradient-primary-to-secondary-light' : 'bg-gradient-primary-to-secondary-gray',
         ].join(' ');
 
-        container.className = 'container px-5';
+        container.className = 'section-content';
 
         if (section.titleId) {
             title.id = section.titleId;
@@ -267,7 +280,7 @@ function typesetMath() {
 
 function loadConfig() {
     return fetch(content_dir + config_file)
-        .then(response => response.text())
+        .then(response => { if (!response.ok) throw new Error('HTTP ' + response.status); return response.text(); })
         .then(text => jsyaml.load(text) || {})
         .catch(error => {
             console.log(error);
@@ -310,7 +323,7 @@ function getConfiguredSections(yml) {
 
 function loadMarkdownSection(name) {
     return fetch(content_dir + name + '.md')
-        .then(response => response.text())
+        .then(response => { if (!response.ok) throw new Error('HTTP ' + response.status); return response.text(); })
         .then(markdown => {
             const target = document.getElementById(name + '-md');
             if (!target) {
@@ -321,7 +334,7 @@ function loadMarkdownSection(name) {
             const html = sanitizeMarkdownHtml(marked.parse(markdown));
             target.innerHTML = html;
         })
-        .catch(error => console.log(error));
+        .catch(error => { console.error(error); const target = document.getElementById(name + '-md'); if(target) target.textContent = 'Section could not be loaded.'; });
 }
 
 function markSiteReady() {
@@ -339,14 +352,12 @@ window.addEventListener('DOMContentLoaded', event => {
 
             renderNavigation(getNavigationItems(yml));
             renderSections(sections);
-            initBackgroundSlideshow(yml);
-            activateScrollSpy();
             bindResponsiveNavbar();
 
             return Promise.all(getConfiguredSections(yml).map(loadMarkdownSection));
         })
-        .then(() => typesetMath())
+        .then(() => { activateScrollSpy(); if(location.hash && location.hash !== '#page-top') document.getElementById(location.hash.slice(1))?.scrollIntoView(); return typesetMath(); })
         .catch(error => console.log(error))
-        .finally(() => markSiteReady());
+        .finally(() => { markSiteReady(); const status = document.getElementById('load-status'); if (document.querySelector('#sections section')) status.hidden = true; else status.textContent = 'Portfolio could not be loaded. Please reload.'; });
 
 }); 
