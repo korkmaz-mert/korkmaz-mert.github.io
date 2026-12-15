@@ -1,0 +1,6 @@
+- Embedded AI, TinyML and resource-efficient machine learning
+- Edge intelligence and distributed computation
+- Multimodal sensing and sensor fusion
+- Digital signal processing and feature extraction
+- Industrial condition monitoring and fault diagnosis
+- Temporal modeling and degradation estimation
