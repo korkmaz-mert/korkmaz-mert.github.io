@@ -1,17 +1,14 @@
-### IoT-Based Predictive Maintenance with Multimodal Sensors
+### IoT-Based Predictive Maintenance System with Multi-Modal Sensors
 
 *Master's thesis — ongoing*
 
-An adaptive monitoring architecture for induction motors combining vibration, magnetic flux and acoustic sensing. The framework is designed to reduce communication overhead through periodic feature transmission and event-triggered acquisition of higher-resolution measurements.
+My thesis focuses on the development of a resource-efficient predictive maintenance framework for induction motors, integrating multimodal sensing, embedded signal processing, adaptive monitoring, and distributed machine learning.
 
-### Resource-Constrained Embedded Signal Processing
+The research covers four interconnected areas:
 
-*Development in progress*
+- **Multimodal sensing and embedded signal processing:** vibration, magnetic flux and acoustic measurements, DMA-based data acquisition, statistical feature extraction and frequency-domain representation on resource-constrained microcontrollers.
+- **Adaptive monitoring and event-triggered communication:** periodic feature transmission during normal operation and increased monitoring and spectral data transmission when abnormal conditions are detected.
+- **Fault diagnosis and degradation estimation:** CNN-based fault classification using spectral representations and event-triggered LSTM-based estimation using historical statistical feature sequences.
+- **Distributed computation and system integration:** coordination of embedded processing and server-side inference through MQTT messaging and PostgreSQL storage.
 
-Embedded acquisition and feature extraction on STM32 microcontrollers, including DMA-based data retrieval, statistical indicators, FFT representations and memory-aware processing.
-
-### Event-Triggered Machine Learning Inference
-
-*Research prototype*
-
-A server-side inference architecture using CNN-based fault classification and LSTM-based degradation estimation, with MQTT messaging and PostgreSQL storage. The prognostic stage is intended to use historical statistical features following a detected fault event. Physical severity and remaining useful life validation remain research objectives.
+The objective is to investigate how sensing, computation and communication can be jointly optimized for efficient industrial condition monitoring. Experimental validation of physical fault severity and remaining useful life remains an ongoing research objective.
