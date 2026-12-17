@@ -4,10 +4,10 @@ top-section-bg-text: Embedded AI & Intelligent Sensing
 copyright-text: '&copy; 2026 Mert Korkmaz'
 github-link:
   text: GitHub
-  href: https://github.com/gorilla-1
+  href: https://github.com/korkmaz-mert
 license-link:
   text: Template license
-  href: https://github.com/gorilla-1/merkor.github.io/blob/main/LICENSE
+  href: https://github.com/korkmaz-mert/merkor.github.io/blob/main/LICENSE
 sections:
   - id: home
     nav: About

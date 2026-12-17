@@ -1,6 +1,6 @@
 **M.Sc. Student · Electrical and Electronics Engineering · Muğla Sıtkı Koçman University, Türkiye**
 
-[GitHub](https://github.com/gorilla-1)
+[GitHub](https://github.com/korkmaz-mert)
 
 I am currently pursuing my master's degree in Electrical and Electronics Engineering. My research focuses on resource-efficient intelligent sensing systems, embedded AI, and machine learning for industrial condition monitoring.
 

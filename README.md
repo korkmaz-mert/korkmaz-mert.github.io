@@ -15,4 +15,4 @@ Run `python -m http.server 8000` from the repository root and visit http://local
 
 ## Deployment
 
-In GitHub Settings → Pages, choose Deploy from a branch, then `main` and `/ (root)`. For a private repository, Pages availability depends on your plan and the site can be publicly visible. To use `https://gorilla-1.github.io/`, name the repository `gorilla-1.github.io`; otherwise the usual project-site path is `https://gorilla-1.github.io/merkor.github.io/`. Review visibility and content before enabling Pages.
+In GitHub Settings → Pages, choose Deploy from a branch, then `main` and `/ (root)`. For a private repository, Pages availability depends on your plan and the site can be publicly visible. To use `https://korkmaz-mert.github.io/`, name the repository `korkmaz-mert.github.io`; otherwise the usual project-site path is `https://korkmaz-mert.github.io/merkor.github.io/`. Review visibility and content before enabling Pages.
